@@ -1,0 +1,74 @@
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
+import javafx.scene.Scene;
+import javafx.scene.control.ScrollBar;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
+
+public class Exercise16_17 extends Application {
+
+    @Override
+    public void start(Stage primaryStage) {
+
+        // Text to display
+        Text text = new Text("Show Colors");
+        text.setFont(Font.font(30));
+
+        // Four scroll bars: Red, Green, Blue, Opacity
+        ScrollBar sbRed = new ScrollBar();
+        ScrollBar sbGreen = new ScrollBar();
+        ScrollBar sbBlue = new ScrollBar();
+        ScrollBar sbOpacity = new ScrollBar();
+
+        // Make them horizontal and set ranges
+        ScrollBar[] bars = {sbRed, sbGreen, sbBlue, sbOpacity};
+        for (ScrollBar sb : bars) {
+            sb.setOrientation(Orientation.HORIZONTAL);
+            sb.setMin(0);
+            sb.setMax(1);        // Values from 0 → 1
+            sb.setValue(1);      // Start full color
+            sb.setPrefWidth(300);
+        }
+
+        sbOpacity.setValue(1); // full visible by default
+
+        // Update text color whenever any bar moves
+        Runnable updateColor = () -> {
+            text.setFill(Color.color(
+                    sbRed.getValue(),
+                    sbGreen.getValue(),
+                    sbBlue.getValue(),
+                    sbOpacity.getValue()
+            ));
+        };
+
+        sbRed.valueProperty().addListener(o -> updateColor.run());
+        sbGreen.valueProperty().addListener(o -> updateColor.run());
+        sbBlue.valueProperty().addListener(o -> updateColor.run());
+        sbOpacity.valueProperty().addListener(o -> updateColor.run());
+
+        // Layout
+        VBox controlPane = new VBox(10, sbRed, sbGreen, sbBlue, sbOpacity);
+        controlPane.setPadding(new Insets(10));
+
+        BorderPane root = new BorderPane();
+        root.setTop(text);
+        BorderPane.setMargin(text, new Insets(20));
+        root.setCenter(controlPane);
+
+        // Scene and stage
+        Scene scene = new Scene(root, 400, 250);
+        primaryStage.setScene(scene);
+        primaryStage.setTitle("Exercise16_17");
+        primaryStage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
